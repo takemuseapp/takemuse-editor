@@ -2,9 +2,11 @@
 
 # takeMuse.app Video Editor
 
+**Edit your social videos with one click or one word.**
+
 A free video editor made by [takeMuse.app](https://takemuse.app) that Claude works in with you. It opens in your browser, and you watch Claude cut your video, one cursor at a time.
 
-![Claude cuts the pauses, adds captions and a title, then the video is saved](media/editor.gif)
+![The editor: the ums and pauses are crossed out in the text, and the video went from 26 to 12 seconds](media/dark.jpg)
 
 You talk to the camera. You stumble, start again, say "um". Then you tell Claude:
 
@@ -38,13 +40,11 @@ Put your video in a folder, open Claude Code there, and say one of these:
 - **You and Claude in the same edit.** Change something yourself, then ask Claude for the rest. Undo works for both.
 - **Light and dark.** It follows your computer, or press the moon.
 
-| Light | Dark |
-|---|---|
-| ![The editor in light mode](media/light.png) | ![The editor in dark mode](media/dark.png) |
+![The editor in light mode](media/light.jpg)
 
 Tell Claude "show cake.mp4 below me when I talk about the bread shop", and it lands on the right words:
 
-![A split screen: the person above, a cake below, the captions on the line between them](media/split.png)
+![A split screen: the person above, a cake below, the captions on the line between them](media/split.jpg)
 
 ## See it on a laptop
 
