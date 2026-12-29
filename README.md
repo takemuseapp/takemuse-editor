@@ -54,51 +54,26 @@ https://github.com/user-attachments/assets/144c0f25-482e-4dbf-8ed6-4c523546c036
 
 ## Install
 
-In Claude Code, paste this:
+1. Press the green **Code** button at the top of this page, then **Download ZIP**, and open the ZIP.
+2. Copy the folder `skills/edit-my-video` into the folder `.claude/skills` in your home folder.
+3. Start a new chat in Claude Code and say "edit my video", with the name of the file.
 
-> Install the skill from https://github.com/takemuseapp/takemuse-editor into ~/.claude/skills, check what's missing on my computer, and ask me before you download anything.
-
-Or do it yourself:
-
-```bash
-git clone https://github.com/takemuseapp/takemuse-editor
-```
-
-```bash
-mkdir -p ~/.claude/skills && cp -R takemuse-editor/skills/edit-my-video ~/.claude/skills/
-```
-
-Then start a new chat and say "edit my video", with the name of the file.
-
-**It needs** Python 3.9 or newer and ffmpeg. There is nothing to install with pip or npm. ffmpeg on Windows: `winget install ffmpeg`. On Linux: `apt install ffmpeg`. On a Mac it's in the next step.
+**It needs** Python 3.9 or newer and [ffmpeg](https://ffmpeg.org/download.html). There are no other packages to install. If you use Homebrew on a Mac, the package is called `ffmpeg`.
 
 ### Words
 
-To know what you said, the editor uses [whisper.cpp](https://github.com/ggml-org/whisper.cpp), which listens on your own computer. On a Mac:
+To know what you said, the editor uses [whisper.cpp](https://github.com/ggml-org/whisper.cpp#quick-start), which listens on your own computer. In Homebrew it's called `whisper-cpp`.
 
-```bash
-brew install ffmpeg whisper-cpp
-```
+It also needs one speech model, about 150 MB, once. Get `ggml-base.en.bin` from [the whisper.cpp model page](https://huggingface.co/ggerganov/whisper.cpp/tree/main) and put it in the folder `.cache/whisper.cpp` in your home folder.
 
-```bash
-mkdir -p ~/.cache/whisper.cpp && curl -L -o ~/.cache/whisper.cpp/ggml-base.en.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin
-```
-
-The second one downloads about 150 MB, once. Without it the editor still cuts pauses and does zooms, titles, split screen and music, but there are no captions.
+Without the two, the editor still cuts pauses and does zooms, titles, split screen and music, but there are no captions.
 
 ### Words that move
 
-A tilted box, big words with a pen line, a number that counts up: that's a second tool in here, and it needs two more things. On a Mac:
+A tilted box, big words with a pen line, a number that counts up: that's a second tool in here, and it needs two more things.
 
-```bash
-brew install ffmpeg-full
-```
-
-```bash
-python3 -m pip install numpy
-```
-
-If Python says it is managed by something else, make a virtual environment first. On Linux the normal ffmpeg is enough, on Windows take a full build.
+- **An ffmpeg that can draw text.** In Homebrew that one is called `ffmpeg-full`. On Linux the normal ffmpeg is enough, on Windows take a full build.
+- **[numpy](https://numpy.org/install/)** for the Python you use.
 
 ## Use it without Claude
 

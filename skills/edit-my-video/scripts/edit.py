@@ -4,7 +4,7 @@ import argparse, difflib, functools, hashlib, json, math, os, re, shutil, struct
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 try: import numpy as np
-except ImportError: sys.exit("STOP: numpy is missing. How to get it: https://github.com/takemuseapp/takemuse-editor#words-that-move")
+except ImportError: sys.exit("STOP: numpy is missing. How to get it is under Words that move in the readme")
 for o in (sys.stdout, sys.stderr): o.reconfigure(encoding="utf-8")
 np.seterr(all="ignore")
 SR = 48000
@@ -31,7 +31,7 @@ def ffmpeg():
         if all(re.search(rf" {x} ", t) for x in ("ass", "drawtext", "perspective", "ebur128")) and f.with_name("ffprobe"+exe).exists():
             v = re.search(r"version n?(\d+)", subprocess.run([str(f), "-version"], capture_output=True, text=True).stdout)
             return str(f), str(f.with_name("ffprobe"+exe)), int(v[1]) if v else 99
-    die("this ffmpeg cannot draw text on video. What to do: https://github.com/takemuseapp/takemuse-editor#words-that-move" if found else "ffmpeg is missing")
+    die("this ffmpeg cannot draw text on video. What to do is under Words that move in the readme" if found else "ffmpeg is missing")
 def ff(*a, cwd=None): return run([ffmpeg()[0], "-v", "error", "-y", *a], cwd)
 def raw(args, dtype, cwd=None): return np.frombuffer(ff(*args, "-", cwd=cwd).stdout, dtype)
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()

@@ -1,14 +1,14 @@
 {
   "name": "takemuse-editor",
   "displayName": "takeMuse.app Video Editor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Cut your own talking video together with Claude, in an editor that opens in your browser. Removes pauses and false starts, adds captions, titles, zooms, split screen and music. Everything runs on your computer, nothing is uploaded, and it makes no AI video.",
   "author": { "name": "takeMuse", "url": "https://takemuse.app" },
   "homepage": "https://github.com/takemuseapp/takemuse-editor",
   "repository": "https://github.com/takemuseapp/takemuse-editor",
   "license": "MIT",
   "keywords": ["video", "video editor", "captions", "subtitles", "talking video", "reels", "shorts", "ffmpeg"],
-  "icon": "./media/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/takemuseapp/takemuse-editor#readme",
   "supportUrl": "https://github.com/takemuseapp/takemuse-editor/issues",
   "privacyPolicyUrl": "https://github.com/takemuseapp/takemuse-editor#privacy"

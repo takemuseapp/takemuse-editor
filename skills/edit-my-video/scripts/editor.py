@@ -16,7 +16,7 @@ FACE = .40                                          # zooms move towards this he
 def stop(m): sys.exit("STOP: " + m)
 class Oops(Exception): pass
 def tool(name):
-    exe = ".exe" if os.name == "nt" else ""; e = os.environ.get(name.upper())
+    exe = ".exe" if os.name == "nt" else ""; e = {"ffmpeg": os.environ.get("FFMPEG"), "ffprobe": os.environ.get("FFPROBE")}.get(name)
     for c in [e, shutil.which(name)] + [f"{d}/{name}{exe}" for d in ("/opt/homebrew/bin", "/usr/local/bin", "/usr/bin")]:
         if c and Path(c).exists(): return str(c)
 def run(*a, cwd=None):
@@ -524,7 +524,7 @@ def main():
     if a[0] == "serve": return serve(video)
     if a[0] == "open":
         for t in ("ffmpeg", "ffprobe"):
-            if not tool(t): stop(f"{t} is missing. How to get it: https://github.com/takemuseapp/takemuse-editor#install")
+            if not tool(t): stop(f"{t} is missing. How to get it is under Install in the readme")
         w = folder(video); w.mkdir(exist_ok=True); st = video.stat(); i = json.loads((w/"info.json").read_text(encoding="utf-8")) if (w/"info.json").exists() and (w/"project.json").exists() else None
         if i and (i["size"], i["mtime"]) != (st.st_size, st.st_mtime): stop(f"{video.name} changed since the last edit. Rename or move the folder {w.name} to start new.")
         if i and (w/"running.json").exists() and call(video, "/api/state")[0]: pass
