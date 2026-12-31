@@ -4,7 +4,7 @@
 
 **Edit your social videos with one click or one word.**
 
-A free video editor made by [takeMuse.app](https://takemuse.app) that Claude works in with you. It opens in your browser, and you watch Claude cut your video, one cursor at a time.
+A free, open-source Claude video editor made by [takeMuse.app](https://takemuse.app). It's a video editing skill for Claude Code: it opens in your browser, and you watch Claude cut your video, one cursor at a time.
 
 ![The editor: the ums and pauses are crossed out in the text, and the video went from 26 to 12 seconds](media/dark.jpg)
 
@@ -35,6 +35,7 @@ Put your video in a folder, open Claude Code there, and say one of these:
 - **Captions** in four styles. In the yellow one, the word being said lights up.
 - **Titles and zooms** that you drag around in the timeline.
 - **Split screen.** You on one half, a picture or a second video on the other. Above, below, left or right.
+- **Show and explain.** A ready template: you talk, your example sits below your face as if you were holding it, and every part gets its own title. Add a card with the steps, and frames to point at things.
 - **Layers.** Put a logo, a photo or a small video on top, drag it where you want it, and move it in the timeline.
 - **Light, color and music**, with the loudness set for posting.
 - **You and Claude in the same edit.** Change something yourself, then ask Claude for the rest. Undo works for both.
@@ -45,6 +46,10 @@ Put your video in a folder, open Claude Code there, and say one of these:
 Tell Claude "show cake.mp4 below me when I talk about the bread shop", and it lands on the right words:
 
 ![A split screen: the person above, a cake below, the captions on the line between them](media/split.jpg)
+
+Or say "use the show and explain template with reel.mp4". Claude finds where each part begins and names it:
+
+![The template: a card with three steps, then the example below the face with a green frame, then with a red area](media/template.jpg)
 
 ## See it on a laptop
 
@@ -115,6 +120,18 @@ python3 ~/.claude/skills/edit-my-video/scripts/editor.py open take.mp4
 | Saving doesn't start | Keep the editor open in the browser, it draws the captions |
 
 Something else? [Open an issue](https://github.com/takemuseapp/takemuse-editor/issues).
+
+## Questions
+
+**Can Claude edit videos?** Yes, but not in a normal chat. With this skill, Claude Code reads the words of your take, decides what to cut and makes the cuts in the editor while you watch. More in [Can Claude edit videos?](https://takemuse.app/blog/can-claude-edit-videos) on our blog.
+
+**Is this Claude video editor free?** Yes. The code is MIT, with no account and no subscription. You need Claude Code only if you want Claude to do the editing.
+
+**Is my video uploaded?** No. The editor runs on your computer and makes no connection to the internet. Claude reads the words of your video and may look at some pictures from it.
+
+**What kind of video is it for?** A video of somebody talking to the camera. It's not for making a video from nothing, and not for screen recordings without speech.
+
+**Can I use the editor without Claude?** Yes, see [Use it without Claude](#use-it-without-claude).
 
 ## License
 
